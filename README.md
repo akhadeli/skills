@@ -1,8 +1,7 @@
-# Agent Skills
+# Skills
 
-A public collection of reusable skills for AI coding agents. Skills follow the
-open [Agent Skills specification](https://agentskills.io/specification) and are
-installable with the [skills CLI](https://skills.sh/docs).
+Skills I use to give coding agents better ways to plan, delegate, verify, and
+finish real work.
 
 ## Available skills
 
@@ -24,52 +23,33 @@ Install only Dynamic Workflows:
 npx skills add akhadeli/skills --skill dynamic-workflows
 ```
 
-Install it globally for Codex:
-
-```sh
-npx skills add akhadeli/skills --skill dynamic-workflows --agent codex --global
-```
-
 Preview the skills exposed by the repository:
 
 ```sh
 npx skills add akhadeli/skills --list
 ```
 
-Replace `akhadeli/skills` in these commands if the repository is published
-under a different GitHub owner or name.
+## Usage
 
-## Use
+### Dynamic Workflows
 
-After installation, ask your agent to use `$dynamic-workflows` for a substantial
-task that benefits from delegation, dependency-aware execution, or independent
-verification.
+Use `$dynamic-workflows` when a task is large enough to benefit from multiple
+agents working with clear ownership and an explicit integration step. It is
+particularly useful for dependency-aware implementation plans, parallel
+research or code changes, competing approaches, and independent verification.
 
-## Repository layout
+For example:
 
 ```text
-skills/
-  dynamic-workflows/
-    SKILL.md
-    agents/
-      openai.yaml
+Use $dynamic-workflows to execute this implementation plan. Separate
+independent work, define ownership, join the results, and verify the integrated
+outcome.
 ```
-
-Each skill is self-contained under `skills/<skill-name>/`. `SKILL.md` is the
-portable definition; provider-specific metadata is optional and kept in
-subdirectories such as `agents/`.
-
-## Trust and safety
-
-Read a skill's `SKILL.md` and inspect any bundled scripts before installing it.
-Dynamic Workflows currently contains instructions and metadata only; it does
-not bundle executable scripts.
 
 ## Contributing
 
-Keep skills focused, portable, and explicit about when they should trigger.
-Every new skill must include a valid `SKILL.md` whose `name` matches its
-directory.
+Issues and pull requests are welcome. Keep proposed skills focused, portable,
+and explicit about when they should be used.
 
 ## License
 
