@@ -48,7 +48,9 @@ outcome.
 
 _Inspired by Claude Code's
 [`ultracode` and Dynamic Workflows](https://claude.com/blog/introducing-dynamic-workflows-in-claude-code),
-adapted into a portable skill for agent runtimes with delegation support._
+but not a reimplementation of them. This skill provides portable orchestration
+guidance for agent runtimes with delegation support; it does not reproduce
+Claude Code's workflow runtime or generated workflow scripts._
 
 ## Contributing
 
