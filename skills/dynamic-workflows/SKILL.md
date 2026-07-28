@@ -12,6 +12,11 @@ This skill requires an agent runtime with delegation primitives. If delegation
 is unavailable, apply the same decomposition, joins, and verification steps
 sequentially.
 
+Start from an execution-ready objective, scope, dependency graph, ownership
+boundary, and acceptance evidence. When those are missing, use
+`$implementation-planning` if available to produce an execution handoff before
+dispatching work.
+
 ## Choose the workflow
 
 Use the simplest topology that exposes useful parallelism:
