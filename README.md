@@ -33,10 +33,6 @@ npx skills add akhadeli/skills --list
 
 ### Dynamic Workflows
 
-Inspired by Claude Code's
-[`ultracode` and Dynamic Workflows](https://claude.com/blog/introducing-dynamic-workflows-in-claude-code),
-adapted into a portable skill for agent runtimes with delegation support.
-
 Use `$dynamic-workflows` when a task is large enough to benefit from multiple
 agents working with clear ownership and an explicit integration step. It is
 particularly useful for dependency-aware implementation plans, parallel
@@ -49,6 +45,10 @@ Use $dynamic-workflows to execute this implementation plan. Separate
 independent work, define ownership, join the results, and verify the integrated
 outcome.
 ```
+
+_Inspired by Claude Code's
+[`ultracode` and Dynamic Workflows](https://claude.com/blog/introducing-dynamic-workflows-in-claude-code),
+adapted into a portable skill for agent runtimes with delegation support._
 
 ## Contributing
 
