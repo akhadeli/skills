@@ -1,4 +1,4 @@
 interface:
   display_name: "Dynamic Workflows"
-  short_description: "Adaptive multi-agent orchestration"
-  default_prompt: "Use $dynamic-workflows to execute this complex task with bounded ownership, explicit joins, and independent verification."
+  short_description: "Adaptive, bounded agent workflows"
+  default_prompt: "Use $dynamic-workflows to execute this task through a right-sized, evidence-driven harness with explicit joins and proportional verification."

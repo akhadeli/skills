@@ -1,19 +1,19 @@
 ---
 name: implementation-planning
-description: Plan substantial repository changes into an implementation-ready contract grounded in current code, with explicit decisions, bounded issues, dependency edges, acceptance criteria, validation gates, and an execution handoff. Use when a user asks for a technical implementation plan, phased migration, or dependency-aware execution backlog, or when dynamic-workflows needs ambiguous work made safe to delegate.
+description: Ground substantial repository changes in current code and turn them into execution-ready plans with bounded issues, dependencies, validation gates, and a handoff. Use for technical plans, phased migrations, dependency-aware backlogs, or when dynamic-workflows needs safe delegation boundaries.
 ---
 
 # Implementation Planning
 
-Turn an intended change into an execution-ready contract. Treat planning as
-read-only exploration: inspect the repository and external evidence, but leave
-product code, infrastructure, trackers, and remote state unchanged unless the
-user separately authorizes those mutations.
+Turn an intended change into an execution-ready contract. Explore read-only by
+default: inspect repository and external evidence, and route product,
+infrastructure, tracker, or remote-state mutations through separate user
+authorization.
 
 Use the disclosed references only when their branch applies:
 
 - Read [plan-template.md](references/plan-template.md) when producing a durable
-  plan document rather than a conversational outline.
+  plan document; keep conversational outlines inline.
 - Read [issue-template.md](references/issue-template.md) when the plan needs an
   implementation backlog or tracker-ready issues.
 - Read [durable-execution.md](references/durable-execution.md) when execution
@@ -53,13 +53,17 @@ near-term execution anchors. Use line numbers only when useful and reverify
 them before publishing because they drift. Keep durable product decisions
 independent of brittle code locations.
 
+When a material failure is reproducible but its cause is unknown, use
+`$systematic-debugging` if available before committing the plan to a speculative
+repair.
+
 Complete this step when every material current-state claim is traceable to
 code, tests, documentation, runtime evidence, or an explicitly labeled
 assumption.
 
 ## 3. Design the target
 
-Describe the smallest coherent target that achieves the outcome:
+Describe a coherent target proportional to the outcome:
 
 - user journey or operational flow;
 - system boundaries and ownership;
@@ -69,8 +73,7 @@ Describe the smallest coherent target that achieves the outcome:
 - alternatives considered when the choice is consequential.
 
 Prefer one visible lifecycle and one source of truth for each concept. Record
-the decision and tradeoff instead of preserving multiple incompatible
-approaches in the backlog.
+one chosen decision and its tradeoff when alternatives are incompatible.
 
 Complete this step when every affected boundary has a defined target behavior
 and every invariant has an enforcement or validation point.
@@ -137,7 +140,7 @@ Authoritative evidence
 
 Run a final coverage review: account for every requirement, dependency,
 invariant, affected interface, migration boundary, and validation obligation.
-Surface contradictions rather than silently choosing between them.
+Surface contradictions with the decision or evidence needed to resolve them.
 
 If the user requested planning only, stop with the plan. If execution is also
 authorized and the plan has no blocking decision, pass the execution handoff to

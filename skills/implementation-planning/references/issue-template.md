@@ -93,7 +93,7 @@ Link the initiative, specification, or parent plan.
   runtime replacements.
 - Keep mechanical migrations in reviewable batches while preserving a working
   system at each merge.
-- Represent true blockers as dependency edges. Do not serialize work merely
-  because it appears in the same document.
+- Represent true blockers as dependency edges and keep independent work
+  parallel even when it appears in the same document.
 - Split an issue before execution when its owned state, acceptance boundary, or
   rollback strategy cannot be stated singularly.

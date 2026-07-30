@@ -1,7 +1,8 @@
 # Implementation plan template
 
 Use this template for a durable plan document. Keep sections proportional to
-the change and omit optional sections that add no decision or execution value.
+the change and include optional sections when they add decision or execution
+value.
 
 # <Initiative name>
 

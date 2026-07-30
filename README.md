@@ -8,7 +8,9 @@ finish real work.
 | Skill | ID | Purpose |
 | --- | --- | --- |
 | [Implementation Planning](skills/implementation-planning/SKILL.md) | `implementation-planning` | Turns substantial repository changes into code-grounded plans with bounded issues, dependency edges, validation gates, and an execution handoff. |
-| [Dynamic Workflows](skills/dynamic-workflows/SKILL.md) | `dynamic-workflows` | Coordinates complex work with bounded delegation, adaptive execution waves, explicit joins, and independent verification. |
+| [Dynamic Workflows](skills/dynamic-workflows/SKILL.md) | `dynamic-workflows` | Coordinates complex work with right-sized delegation, bounded convergence, proportional verification, and explicit joins. |
+| [Change Verification](skills/change-verification/SKILL.md) | `change-verification` | Independently checks a change against its contract, exact diff, repository checks, and concrete engineering risks. |
+| [Systematic Debugging](skills/systematic-debugging/SKILL.md) | `systematic-debugging` | Diagnoses failures through reproducible oracles, fault localization, competing hypotheses, and falsifying experiments. |
 
 ## Install
 
@@ -47,6 +49,26 @@ execution handoff.
 
 When implementation is authorized, the resulting handoff can be passed to
 `$dynamic-workflows` for adaptive execution.
+
+### Change Verification
+
+Use `$change-verification` for a read-only acceptance review of a completed
+change, diff, or pull request.
+
+```text
+Use $change-verification to review this change against the issue and repository
+checks. Report only evidence-backed findings and issue a clear verdict.
+```
+
+### Systematic Debugging
+
+Use `$systematic-debugging` when the cause of a failure is unknown and repeated
+fix attempts would be guesswork.
+
+```text
+Use $systematic-debugging to reproduce and localize this failure, test competing
+hypotheses, and establish the root cause. Diagnose only; do not implement a fix.
+```
 
 ### Dynamic Workflows
 

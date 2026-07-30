@@ -25,8 +25,7 @@ timestamps
 ```
 
 The ledger can be a tracker, database, or repository file. Assign one control
-plane as its writer. Workers return evidence and do not race to update shared
-execution state.
+plane as its writer; workers return evidence through that writer.
 
 ## Transition contract
 
@@ -43,7 +42,7 @@ execution state.
 
 ## Branch and review policy
 
-Record, rather than assume:
+Record explicitly:
 
 - whether each issue requires an isolated branch, workspace, or pull request;
 - the integration owner for shared contracts;
