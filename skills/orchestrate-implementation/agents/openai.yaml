@@ -1,0 +1,6 @@
+interface:
+  display_name: "Orchestrate Implementation"
+  short_description: "Run bounded implementation loops that converge"
+  default_prompt: "Use $orchestrate-implementation to deliver this change through focused implementation, frozen review, and a final gate."
+policy:
+  allow_implicit_invocation: false
