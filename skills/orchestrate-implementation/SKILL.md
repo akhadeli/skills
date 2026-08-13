@@ -146,6 +146,17 @@ accepted finding, required behavior, receipt, and boundary. After correction,
 run affected receipts, freeze a new snapshot, and re-review only behavior the
 revision could have changed.
 
+Default each coherent stage to one broad review wave and one consolidated
+correction round. Classify each review result immediately:
+
+- **Blocker:** violates the current contract; correct it in this stage.
+- **Evidence gap:** strengthen only the receipt needed to prove the claim.
+- **Follow-up:** record the out-of-contract improvement and keep converging.
+
+Start another broad review wave only when the correction changes the design or
+crosses a public API, persisted-state, wire-format, or security boundary.
+Otherwise keep unchanged areas settled and re-review only the changed risks.
+
 Every additional cycle requires a red receipt or accepted finding. If a cycle
 does not reduce uncertainty or accepted blockers, pause and surface the missing
 decision before adding architecture, scope, or agents.

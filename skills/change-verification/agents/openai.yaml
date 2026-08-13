@@ -1,4 +1,0 @@
-interface:
-  display_name: "Change Verification"
-  short_description: "Verify code changes against contracts and evidence"
-  default_prompt: "Use $change-verification to independently verify this change against its contract and repository evidence."

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Dynamic Workflows"
-  short_description: "Adaptive, bounded agent workflows"
-  default_prompt: "Use $dynamic-workflows to execute this task through a right-sized, evidence-driven harness with explicit joins and proportional verification."

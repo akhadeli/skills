@@ -7,10 +7,9 @@ finish real work.
 
 | Skill | ID | Purpose |
 | --- | --- | --- |
-| [Implementation Planning](skills/implementation-planning/SKILL.md) | `implementation-planning` | Turns substantial repository changes into code-grounded plans with bounded issues, dependency edges, validation gates, and an execution handoff. |
-| [Dynamic Workflows](skills/dynamic-workflows/SKILL.md) | `dynamic-workflows` | Coordinates complex work with right-sized delegation, bounded convergence, proportional verification, and explicit joins. |
-| [Change Verification](skills/change-verification/SKILL.md) | `change-verification` | Independently checks a change against its contract, exact diff, repository checks, and concrete engineering risks. |
-| [Systematic Debugging](skills/systematic-debugging/SKILL.md) | `systematic-debugging` | Diagnoses failures through reproducible oracles, fault localization, competing hypotheses, and falsifying experiments. |
+| [Orchestrate Implementation](skills/orchestrate-implementation/SKILL.md) | `orchestrate-implementation` | Runs a bounded implementation from contract through focused proof, frozen review, and a final gate. |
+| [File PR](skills/file-pr/SKILL.md) | `file-pr` | Opens a focused, review-ready pull request with a repository-native title, concise rationale, and honest verification. |
+| [Babysit PR](skills/babysit-pr/SKILL.md) | `babysit-pr` | Monitors a pull request's current head through reviews and CI, acts only on verified findings, and stops at the requested disposition. |
 
 ## Install
 
@@ -36,60 +35,37 @@ npx skills add akhadeli/skills --list
 
 ## Usage
 
-### Implementation Planning
+### Orchestrate Implementation
 
-Use `$implementation-planning` when a substantial change needs to be grounded
-in the current repository and decomposed into an execution-ready plan.
-
-```text
-Use $implementation-planning to plan this migration. Ground the target in the
-current code, define bounded issues and dependencies, and finish with an
-execution handoff.
-```
-
-When implementation is authorized, the resulting handoff can be passed to
-`$dynamic-workflows` for adaptive execution.
-
-### Change Verification
-
-Use `$change-verification` for a read-only acceptance review of a completed
-change, diff, or pull request.
+Use `$orchestrate-implementation` to run a scoped code change through one
+convergent loop: contract, implementation, focused proof, frozen review,
+accepted corrections, and final gate.
 
 ```text
-Use $change-verification to review this change against the issue and repository
-checks. Report only evidence-backed findings and issue a clear verdict.
+Use $orchestrate-implementation to deliver this change through focused
+implementation, frozen review, and a final gate.
 ```
 
-### Systematic Debugging
+### File PR
 
-Use `$systematic-debugging` when the cause of a failure is unknown and repeated
-fix attempts would be guesswork.
+Use `$file-pr` when the current branch is ready to become a concise,
+review-ready pull request.
 
 ```text
-Use $systematic-debugging to reproduce and localize this failure, test competing
-hypotheses, and establish the root cause. Diagnose only; do not implement a fix.
+Use $file-pr to inspect this branch against the current base, run the focused
+checks, and open a ready-for-review PR that explains the problem and solution.
 ```
 
-### Dynamic Workflows
+### Babysit PR
 
-Use `$dynamic-workflows` when a task is large enough to benefit from multiple
-agents working with clear ownership and an explicit integration step. It is
-particularly useful for dependency-aware implementation plans, parallel
-research or code changes, competing approaches, and independent verification.
-
-For example:
+Use `$babysit-pr` when an existing pull request should be monitored through
+review and CI. State whether it is monitor-only, may fix and update the branch,
+or may merge when green.
 
 ```text
-Use $dynamic-workflows to execute this implementation plan. Separate
-independent work, define ownership, join the results, and verify the integrated
-outcome.
+Use $babysit-pr to fix verified in-scope findings on this PR and monitor its
+latest head until required checks and reviews are green. Do not merge it.
 ```
-
-_Inspired by Claude Code's
-[`ultracode` and Dynamic Workflows](https://claude.com/blog/introducing-dynamic-workflows-in-claude-code),
-but not a reimplementation of them. This skill provides portable orchestration
-guidance for agent runtimes with delegation support; it does not reproduce
-Claude Code's workflow runtime or generated workflow scripts._
 
 ## Contributing
 

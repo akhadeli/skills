@@ -1,4 +1,0 @@
-interface:
-  display_name: "Systematic Debugging"
-  short_description: "Diagnose failures through falsifiable experiments"
-  default_prompt: "Use $systematic-debugging to reproduce, localize, and diagnose this failure, then implement a minimal verified fix only when authorized."
