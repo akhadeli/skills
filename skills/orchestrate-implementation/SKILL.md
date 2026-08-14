@@ -1,14 +1,13 @@
 ---
 name: orchestrate-implementation
-description: Run a bounded implementation from contract through focused proof, frozen review, and a final gate.
+description: Run bounded implementation through proof, review, safe parallel work, and a final gate.
 disable-model-invocation: true
 ---
 
 # Orchestrate Implementation
 
-Run one scoped code change to convergence. Keep planning, implementation,
-diagnosis, review, and stopping inside one loop so each stage answers to the
-same contract.
+Run one bounded change, or several independent changes, to convergence. Keep
+every stage tied to an explicit contract.
 
 ## Working terms
 
@@ -57,17 +56,30 @@ Use this plan unless the repository defines a stricter one:
 7. Ready
 ```
 
-Keep at most one gate in progress. Detail the current gate and its next handoff;
-leave speculative branches undecided until evidence reaches them. Select
-reviewers after the diff exposes its real risks, not before implementation.
+Keep at most one gate in progress. Detail its next handoff; leave speculative
+branches undecided until evidence reaches them. Select reviewers after the diff
+exposes its real risks, not before implementation.
 
-When delegation is authorized, give one implementer ownership of the bounded
+When delegation is authorized, give one implementer ownership of each bounded
 delta. Keep immediate blockers with the orchestrator. Later reviewers are
 read-only and have disjoint lenses. Without delegation authority, perform the
 same gates locally.
 
-**Complete when:** the current gate, its owner, its completion criterion, and
-the next required receipt are known.
+When more than one independent contract could advance at once, read
+[`PARALLEL.md`](PARALLEL.md) before delegation. Otherwise stay on this
+single-change path.
+
+### Route capability
+
+Follow repository or user model policy. Otherwise use a strong reasoning tier
+for orchestration, architecture, security-sensitive work, and review. Use the
+normal tier for bounded code, tests, and documentation. Promote implementation
+that crosses subsystems or owns concurrency, lifecycle, recovery, or protocol
+behavior. Use the highest tier only for a persistent blocker with a red receipt
+or a missing design decision; return to the normal tier after it is resolved.
+
+**Complete when:** the current gate, owner, completion criterion, and next
+receipt are known.
 
 ## 3. Implement the bounded delta
 
@@ -75,10 +87,10 @@ Build the smallest complete behavior that satisfies the contract. Reuse the
 repository's concepts and boundaries. Add an abstraction when it makes a
 current invariant explicit or serves multiple concrete uses already in scope.
 
-Keep one implementation owner through correction rounds. Give that owner the
-contract, relevant context, required receipts, exclusions, and return condition.
-Route newly discovered adjacent work to a follow-up unless the contract cannot
-be satisfied without it.
+Keep one implementation owner through correction rounds. Give the owner the
+contract, context, receipts, exclusions, and return condition. Send new shared
+work to the orchestrator. Send adjacent work to a follow-up unless the contract
+depends on it.
 
 **Complete when:** the in-scope behavior is implemented, the delta is coherent,
 and it is ready for its focused receipts.
@@ -90,10 +102,10 @@ behavior. Confirm that each intended test actually executes and proves the
 claim its name makes. Prefer deterministic state, barriers, clocks, and fixtures
 over timing luck.
 
-When practical and safely isolated, kill-test a new regression receipt by
-restoring the defect in a disposable copy or controlled mutation. Confirm the
-receipt goes red with the original symptom, then confirm the exact working
-snapshot is restored before continuing.
+Kill-test a regression receipt only when the task fixes a reproduced defect,
+the mutation is local and reversible, and existing evidence would not otherwise
+show that the receipt catches the defect. Make the receipt go red with the
+original symptom, then restore the exact working snapshot before continuing.
 
 When a receipt is red:
 
@@ -113,15 +125,20 @@ Record the base, changed files, and exact commit or diff identity. Pause writes
 while reviewers inspect it. Give every reviewer the same contract and frozen
 snapshot.
 
+When the base moves, compare the delta and contract with the frozen target. If
+either changed or a receipt may no longer hold, rerun the affected proof, freeze
+again, and review the changed risks. Otherwise record the new identity and run
+the final gate without another broad review.
+
 **Complete when:** the review boundary is reproducible and all review work
 targets that boundary.
 
 ## 6. Review by risk
 
-Use the smallest review set justified by the delta, normally one to four
-independent lenses. Assign each reviewer a concrete risk such as lifecycle,
-concurrency, recovery, public contracts, security, or whole-delta simplicity.
-Ask for findings first and permit zero findings.
+Use one primary reviewer for the frozen delta. Add a reviewer only for a
+distinct risk the primary review does not cover, such as lifecycle, concurrency,
+recovery, public contracts, or security. Give each reviewer one concrete risk,
+ask for findings first, and permit zero findings.
 
 A finding qualifies only when the reviewer establishes:
 
@@ -177,6 +194,9 @@ The implementation is ready when:
 - no accepted blocking finding remains on the final snapshot;
 - required repository gates pass or their exact blocker is reported; and
 - scope, escalation, and authorization conditions are satisfied.
+
+For a parallel run, complete the integration steps in `PARALLEL.md` before
+claiming the delivery is ready.
 
 Report the outcome, changed scope, receipts, and residual risks. Stop the loop;
 further improvement becomes a separately authorized follow-up.
