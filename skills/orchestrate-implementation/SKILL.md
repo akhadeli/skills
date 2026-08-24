@@ -1,18 +1,20 @@
 ---
 name: orchestrate-implementation
-description: Run bounded implementation through proof, review, safe parallel work, and a final gate.
+description: Run implementation from a consumer outcome through vertical integration, risk-based proof, convergent review, and a final gate.
 disable-model-invocation: true
 ---
 
 # Orchestrate Implementation
 
 Run one bounded change, or several independent changes, to convergence. Keep
-every stage tied to an explicit contract.
+the work tied to an observable consumer outcome and a complete delivery path.
 
 ## Working terms
 
 - **Contract:** the outcome, boundaries, receipts, risks, and authority for the
   current change.
+- **Consumer path:** the supported entry point through production behavior to
+  an observable result.
 - **Receipt:** evidence that supports a completion or correctness claim.
 - **Red:** a required receipt fails, is unstable, or did not actually execute.
 - **Freeze:** a fixed base and exact change snapshot used for review.
@@ -28,6 +30,7 @@ Write the working contract:
 
 ```text
 Outcome: <observable behavior that must change>
+Consumer path: <supported entry point through the behavior to its result>
 Boundaries: <included and excluded scope>
 Receipts: <evidence required for each material claim>
 Risks: <the few failure areas that deserve attention>
@@ -35,12 +38,13 @@ Authority: <editing, delegation, external-write, and escalation limits>
 ```
 
 Turn an informal request into acceptance criteria without inventing adjacent
-requirements. Preserve unrelated work. Treat public contracts, persisted data,
+requirements. An internal prerequisite names the consumer-facing change it
+unblocks. Preserve unrelated work. Treat public contracts, persisted data,
 security boundaries, and intentional reference divergence as escalation points
 when repository instructions or the user require that.
 
-**Complete when:** the outcome is observable, exclusions and authority are
-explicit, and every required behavior has a proposed receipt.
+**Complete when:** the outcome and consumer path are observable, exclusions and
+authority are explicit, and every material risk has a proposed receipt.
 
 ## 2. Plan the gates
 
@@ -48,12 +52,13 @@ Use this plan unless the repository defines a stricter one:
 
 ```text
 1. Contract
-2. Bounded implementation
-3. Focused proof
-4. Frozen review
-5. Accepted revisions
-6. Final gate
-7. Ready
+2. Vertical implementation
+3. Integration checkpoint
+4. Focused proof
+5. Frozen review
+6. Accepted revisions
+7. Final gate
+8. Ready
 ```
 
 Keep at most one gate in progress. Detail its next handoff; leave speculative
@@ -81,26 +86,31 @@ or a missing design decision; return to the normal tier after it is resolved.
 **Complete when:** the current gate, owner, completion criterion, and next
 receipt are known.
 
-## 3. Implement the bounded delta
+## 3. Implement the vertical delta
 
-Build the smallest complete behavior that satisfies the contract. Reuse the
-repository's concepts and boundaries. Add an abstraction when it makes a
-current invariant explicit or serves multiple concrete uses already in scope.
+Build the smallest complete behavior that satisfies the contract through the
+supported consumer path. Reuse the repository's concepts and boundaries. Pair
+an injected capability with a shipped default when consumers need one to use
+the path. Add an abstraction when it makes a current invariant explicit or
+serves multiple concrete uses already in scope.
 
 Keep one implementation owner through correction rounds. Give the owner the
 contract, context, receipts, exclusions, and return condition. Send new shared
 work to the orchestrator. Send adjacent work to a follow-up unless the contract
 depends on it.
 
-**Complete when:** the in-scope behavior is implemented, the delta is coherent,
-and it is ready for its focused receipts.
+**Complete when:** the in-scope behavior is implemented, integrated through the
+claimed path, and ready for its focused receipts.
 
 ## 4. Prove with receipts
 
 Run the smallest checks that can catch realistic regressions in the changed
 behavior. Confirm that each intended test actually executes and proves the
-claim its name makes. Prefer deterministic state, barriers, clocks, and fixtures
-over timing luck.
+claim its name makes. Increase proof for persistence, concurrency,
+authentication, secrets, recovery, wire formats, and public API changes. Keep
+routine proof routine; mutation tables, frozen hashes, and duplicated prose do
+not improve a claim by themselves. Prefer deterministic state, barriers,
+clocks, and fixtures over timing luck.
 
 Kill-test a regression receipt only when the task fixes a reproduced defect,
 the mutation is local and reversible, and existing evidence would not otherwise
@@ -135,7 +145,8 @@ targets that boundary.
 
 ## 6. Review by risk
 
-Use one primary reviewer for the frozen delta. Add a reviewer only for a
+Review from the consumer path inward: supported entry point, integration, then
+internals. Use one primary reviewer for the frozen delta. Add a reviewer only for a
 distinct risk the primary review does not cover, such as lifecycle, concurrency,
 recovery, public contracts, or security. Give each reviewer one concrete risk,
 ask for findings first, and permit zero findings.
@@ -181,6 +192,16 @@ decision before adding architecture, scope, or agents.
 **Complete when:** the latest frozen snapshot has no accepted blocking findings.
 
 ## 8. Run the final gate and stop
+
+Use completion language precisely: **implemented** exists behind its owning
+boundary; **integrated** is reached by the complete path; **consumer-ready** is
+usable through the supported entry point without missing infrastructure; and
+**verified** has passed release-level proof and review.
+
+For a multi-package phase, reach feature freeze before broad architecture,
+public API, security, compatibility, documentation, and usability audits. Run
+those final audits sequentially, consolidate their corrections, and recheck
+only changed risks.
 
 Run the repository-required final checks on the frozen result. Inspect the final
 diff and working state for unexplained or unrelated changes. Keep commits,
