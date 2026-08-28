@@ -19,6 +19,8 @@ the work tied to an observable consumer outcome and a complete delivery path.
 - **Red:** a required receipt fails, is unstable, or did not actually execute.
 - **Freeze:** a fixed base and exact change snapshot used for review.
 - **Finding:** a change-caused, reproducible defect or binding-rule violation.
+- **Authority envelope:** the standing actions, external side effects, limits,
+  and escalation triggers granted for the work.
 
 ## 1. Establish the contract
 
@@ -34,8 +36,17 @@ Consumer path: <supported entry point through the behavior to its result>
 Boundaries: <included and excluded scope>
 Receipts: <evidence required for each material claim>
 Risks: <the few failure areas that deserve attention>
-Authority: <editing, delegation, external-write, and escalation limits>
+Authority: <standing actions, external side effects, limits, and escalation triggers>
 ```
+
+Build the authority envelope from the broadest standing authority supported by
+the user, repository, and established project environment. Decide and act
+inside it without confirmation. A new vendor or service, spending path, data
+recipient, persistent account or organization setting, infrastructure
+resource, or publication surface expands authority; obtain approval before its
+first side effect. Escalate only a concrete next action, and consolidate
+foreseeable expansions into one request. Delegation inherits the envelope and
+cannot widen it.
 
 Turn an informal request into acceptance criteria without inventing adjacent
 requirements. An internal prerequisite names the consumer-facing change it
@@ -68,7 +79,7 @@ exposes its real risks, not before implementation.
 When delegation is authorized, give one implementer ownership of each bounded
 delta. Keep immediate blockers with the orchestrator. Later reviewers are
 read-only and have disjoint lenses. Without delegation authority, perform the
-same gates locally.
+same gates locally. Keep every lane inside the authority envelope.
 
 When more than one independent contract could advance at once, read
 [`PARALLEL.md`](PARALLEL.md) before delegation. Otherwise stay on this
@@ -205,8 +216,8 @@ only changed risks.
 
 Run the repository-required final checks on the frozen result. Inspect the final
 diff and working state for unexplained or unrelated changes. Keep commits,
-pushes, pull requests, merges, releases, and other external writes behind their
-explicit authorization boundaries.
+pushes, pull requests, merges, releases, and other external writes inside the
+authority envelope; escalate only a concrete expansion.
 
 The implementation is ready when:
 
